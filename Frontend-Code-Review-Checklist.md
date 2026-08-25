@@ -103,6 +103,313 @@
 </p>
 <p>If the discount rule changes, only the hook changes. Every page automatically gets the update.</p>
 <hr>
+<h2>4. Performance</h2>
+
+<p>Performance is about making sure that the application loads quickly, responds smoothly to user actions, and does not use unnecessary resources.</p>
+
+<p>During a frontend code review, we check whether the application contains unnecessary re-renders, large or unoptimized images, unnecessary API calls, or other code that can make the website slow.</p>
+
+<h3>a. Unnecessary Re-renders are Avoided</h3>
+
+<p>A re-render happens when React updates a component because its state or props have changed. Re-renders are normal, but unnecessary re-renders can affect the performance of the application.</p>
+
+<p><strong>Scenario:</strong> Imagine we are reviewing the same e-commerce product page. The page contains:</p>
+
+<ul>
+<li>Product Image</li>
+<li>Product Information</li>
+<li>Quantity Selector</li>
+<li>Add to Cart Button</li>
+<li>Customer Reviews</li>
+<li>Related Products</li>
+</ul>
+
+<p>The customer clicks the <strong>"+"</strong> button to increase the product quantity from <strong>1</strong> to <strong>2</strong>.</p>
+
+<p>Only the quantity-related part of the page needs to update. However, if the entire Product Page unnecessarily re-renders every time the quantity changes, it may cause extra processing.</p>
+
+<p><strong>Problem:</strong></p>
+
+<ul>
+<li>The quantity changes from 1 to 2.</li>
+<li>The entire Product Page is rendered again.</li>
+<li>Product reviews, related products, and other components may also be processed even though their data has not changed.</li>
+<li>As the application becomes larger, these unnecessary operations can affect performance.</li>
+</ul>
+
+<p><strong>How to improve it:</strong></p>
+
+<ul>
+<li>Keep state only in the component that needs it.</li>
+<li>Avoid unnecessary state updates.</li>
+<li>Break large components into smaller components.</li>
+<li>Pass only the required props to child components.</li>
+<li>Use React optimization techniques when they are actually needed.</li>
+</ul>
+
+<p><strong>Example:</strong></p>
+
+<p>Instead of keeping the quantity state for the entire Product Page, it can be handled inside the <code>QuantitySelector</code> component when the value is only required there.</p>
+
+<p>This reduces unnecessary updates and makes the application easier to maintain.</p>
+
+<h3>b. Images and Assets are Optimized</h3>
+
+<p>Images are an important part of an e-commerce website. Product pages may contain multiple product images, banners, icons, and other assets.</p>
+
+<p><strong>Scenario:</strong> Suppose a product page displays five high-resolution product images. Each image is several megabytes in size.</p>
+
+<p>When a customer opens the page, the browser has to download these large files. This can make the page load slowly, especially for users with a slow internet connection or a low-performance device.</p>
+
+<p><strong>Problem:</strong></p>
+
+<ul>
+<li>Large images increase page loading time.</li>
+<li>More network data is used.</li>
+<li>The user may have to wait before seeing the product.</li>
+<li>Mobile users may experience slower loading.</li>
+</ul>
+
+<p><strong>How to improve it:</strong></p>
+
+<ul>
+<li>Compress large images before using them.</li>
+<li>Use suitable image formats such as WebP when appropriate.</li>
+<li>Use images with suitable dimensions instead of unnecessarily large images.</li>
+<li>Remove unused assets.</li>
+<li>Load images only when they are needed, especially for content below the visible area.</li>
+</ul>
+
+<p><strong>Example:</strong></p>
+
+<p>Instead of using a 5000 × 5000 pixel image for a product thumbnail, the developer can provide an appropriately sized image that matches the actual display area.</p>
+
+<p>This reduces the amount of data downloaded and improves the loading speed of the product page.</p>
+
+<p><strong>Expected Result:</strong> The application should load quickly, respond smoothly to user actions, and avoid unnecessary use of CPU, memory, and network resources.</p>
+
+<hr>
+
+<h2>5. Accessibility</h2>
+
+<p>Accessibility means designing the application so that it can be used by people with different abilities. A frontend application should not depend only on visual information or mouse interaction.</p>
+
+<p>During a code review, we check whether images have meaningful alternative text, forms can be used with a keyboard, semantic HTML is used correctly, and text has sufficient color contrast.</p>
+
+<h3>a. Images Have Meaningful <code>alt</code> Text</h3>
+
+<p>The <code>alt</code> attribute provides a text alternative for an image. It is useful for users who use screen readers and also helps when an image cannot be displayed.</p>
+
+<p><strong>Scenario:</strong> The e-commerce product page contains an image of a black running shoe.</p>
+
+<p>A developer may write:</p>
+
+<pre><code>&lt;img src="shoe.jpg" alt="image"&gt;</code></pre>
+
+<p>This does not provide useful information to a user who cannot see the image.</p>
+
+<p>A better description would be:</p>
+
+<pre><code>&lt;img src="shoe.jpg" alt="Black running shoe"&gt;</code></pre>
+
+<p>The alternative text should describe the important information provided by the image.</p>
+
+<p><strong>Good practices:</strong></p>
+
+<ul>
+<li>Use meaningful <code>alt</code> text for informative images.</li>
+<li>Do not use meaningless text such as <code>"image1"</code> or <code>"photo"</code>.</li>
+<li>Decorative images can use an empty <code>alt=""</code> when appropriate.</li>
+<li>Do not add unnecessary descriptions when the surrounding text already provides the same information.</li>
+</ul>
+
+<p><strong>Expected Result:</strong> Users who cannot see the image should still be able to understand its important purpose or information.</p>
+
+<h3>b. Forms Have Proper Labels and Keyboard Support</h3>
+
+<p>Forms should be easy to understand and operate. Every input field should have a clear label, and important controls should be accessible using the keyboard.</p>
+
+<p><strong>Scenario:</strong> Suppose the e-commerce website contains a checkout form with fields for:</p>
+
+<ul>
+<li>Name</li>
+<li>Email</li>
+<li>Phone Number</li>
+<li>Address</li>
+</ul>
+
+<p>A poorly designed form may display only placeholder text without providing a proper label.</p>
+
+<p>A better implementation uses a proper <code>&lt;label&gt;</code> element.</p>
+
+<pre><code>&lt;label for="email"&gt;Email Address&lt;/label&gt;
+&lt;input type="email" id="email"&gt;</code></pre>
+
+<p>This clearly connects the label with the input field.</p>
+
+<p><strong>Keyboard Support:</strong></p>
+
+<p>A user should be able to navigate through the form using the <strong>Tab</strong> key and interact with buttons using the keyboard.</p>
+
+<p><strong>Good practices:</strong></p>
+
+<ul>
+<li>Use proper labels for form fields.</li>
+<li>Make buttons and links keyboard accessible.</li>
+<li>Maintain a logical keyboard navigation order.</li>
+<li>Do not make important actions available only through mouse interaction.</li>
+<li>Display clear error messages when the user enters invalid information.</li>
+</ul>
+
+<p><strong>Example:</strong> A customer should be able to select a size, change the quantity, and activate the <strong>"Add to Cart"</strong> button without using a mouse.</p>
+
+<h3>c. Semantic HTML and Sufficient Color Contrast are Used</h3>
+
+<p>Semantic HTML means using HTML elements according to their purpose. This makes the structure of the page easier for browsers, search engines, and assistive technologies to understand.</p>
+
+<p><strong>Example:</strong></p>
+
+<pre><code>&lt;header&gt;
+    &lt;nav&gt;...&lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+    &lt;section&gt;
+        &lt;h1&gt;Product Name&lt;/h1&gt;
+        ...
+    &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;...&lt;/footer&gt;</code></pre>
+
+<p>Instead of using <code>&lt;div&gt;</code> elements for everything, meaningful HTML elements should be used wherever appropriate.</p>
+
+<p><strong>Color Contrast:</strong></p>
+
+<p>Text should have enough contrast with its background so that users can read it easily.</p>
+
+<p><strong>Scenario:</strong> Suppose the product price is displayed using very light gray text on a white background. Although the text is technically visible, it may be difficult for some users to read.</p>
+
+<p>The developer should choose a text and background combination that provides sufficient contrast.</p>
+
+<p><strong>Good practices:</strong></p>
+
+<ul>
+<li>Use semantic HTML elements.</li>
+<li>Use proper heading levels.</li>
+<li>Do not use color as the only way to communicate important information.</li>
+<li>Maintain sufficient contrast between text and background.</li>
+<li>Make interactive elements clearly identifiable.</li>
+</ul>
+
+<p><strong>Expected Result:</strong> The website should be understandable and usable by users with different abilities, including users who rely on keyboards or assistive technologies.</p>
+
+<hr>
+
+<h2>6. Responsiveness</h2>
+
+<p>Responsiveness means ensuring that the application works correctly on different screen sizes and devices such as mobile phones, tablets, laptops, and desktop computers.</p>
+
+<p>A responsive design should automatically adjust the layout according to the available screen size.</p>
+
+<h3>a. UI Works Correctly on Mobile, Tablet, and Desktop</h3>
+
+<p><strong>Scenario:</strong> Consider our e-commerce product page.</p>
+
+<p>On a desktop screen, the page may display the product image on the left and product information on the right.</p>
+
+<p>For example:</p>
+
+<ul>
+<li>Product Image → Left side</li>
+<li>Product Information → Right side</li>
+<li>Customer Reviews → Below the product section</li>
+</ul>
+
+<p>However, when the same page is opened on a mobile phone, there may not be enough horizontal space to maintain the same layout.</p>
+
+<p>The product image and product information should therefore be arranged vertically.</p>
+
+<p><strong>Desktop:</strong></p>
+
+<pre><code>Product Image     Product Information
+                  Price
+                  Size
+                  Quantity
+                  Add to Cart</code></pre>
+
+<p><strong>Mobile:</strong></p>
+
+<pre><code>Product Image
+
+Product Information
+Price
+Size
+Quantity
+Add to Cart</code></pre>
+
+<p><strong>Things to check during code review:</strong></p>
+
+<ul>
+<li>Content should not overlap.</li>
+<li>Text should remain readable.</li>
+<li>Images should fit within the screen.</li>
+<li>Buttons should be easy to click or tap.</li>
+<li>Navigation should remain usable.</li>
+<li>Horizontal scrolling should be avoided unless it is intentionally required.</li>
+<li>Important content should not disappear on smaller screens.</li>
+</ul>
+
+<h3>b. Layout Uses Responsive Design Techniques</h3>
+
+<p>Responsive design can be achieved using CSS techniques such as <strong>Flexbox, CSS Grid, media queries, and relative units</strong>.</p>
+
+<p><strong>Scenario:</strong> Suppose the Product Page contains two sections: <code>ProductImage</code> and <code>ProductInformation</code>.</p>
+
+<p>On a large screen, they can be displayed side-by-side using Flexbox.</p>
+
+<pre><code>.product-container {
+    display: flex;
+    gap: 20px;
+}</code></pre>
+
+<p>For smaller screens, a media query can change the layout to a vertical arrangement.</p>
+
+<pre><code>@media (max-width: 768px) {
+    .product-container {
+        flex-direction: column;
+    }
+}</code></pre>
+
+<p>This allows the same page to adapt to different screen sizes.</p>
+
+<p><strong>Common responsive techniques:</strong></p>
+
+<ul>
+<li><strong>Flexbox</strong> – Used to create flexible rows and columns.</li>
+<li><strong>CSS Grid</strong> – Used to create responsive page layouts.</li>
+<li><strong>Media Queries</strong> – Used to apply different styles at different screen sizes.</li>
+<li><strong>Relative Units</strong> – Units such as %, rem, and vw can help elements adjust to available space.</li>
+<li><strong>Flexible Images</strong> – Images should resize within their containers instead of overflowing the screen.</li>
+</ul>
+
+<h3>c. Testing Responsiveness</h3>
+
+<p>During a frontend code review, the application should be tested at different screen sizes.</p>
+
+<p><strong>Example testing:</strong></p>
+
+<ul>
+<li>Desktop screen – Check the complete product layout.</li>
+<li>Tablet screen – Check whether sections fit correctly.</li>
+<li>Mobile screen – Check buttons, text, images, and navigation.</li>
+</ul>
+
+<p>Browser developer tools can also be used to simulate different device sizes.</p>
+
+<p><strong>Expected Result:</strong> The application should provide a consistent and usable experience across mobile, tablet, and desktop devices without layout breaking or important content becoming inaccessible.</p>
+
+<hr>
 
 </body></html><!--EndFragment-->
 </body>
